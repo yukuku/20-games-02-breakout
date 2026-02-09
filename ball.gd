@@ -27,12 +27,21 @@ func _physics_process(delta: float) -> void:
 			
 		dir = dir.bounce(collision.get_normal())
 		
-		if collider.is_in_group("paddle"):
+		if collider.is_in_group("paddle") and collider is CharacterBody2D:
 			dir.x += randf_range(-0.07, 0.07)
 			dir = dir.normalized()
-			if abs(dir.y) < 0.1:
+			
+			# efek gerakan paddle
+			var paddle_goyang = collider.velocity.normalized()
+			dir.x += paddle_goyang.x * 0.6
+			dir = dir.normalized()
+			
+		if abs(dir.y) < 0.1: # jgn terlalu horizontal
+			if dir.y < 0.0:
 				dir.y -= 0.1
-				dir = dir.normalized()
+			else:
+				dir.y += 0.1
+			dir = dir.normalized()
 				
 			
 	if position.y > 620:

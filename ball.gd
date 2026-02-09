@@ -23,7 +23,7 @@ func _physics_process(delta: float) -> void:
 		
 		if collider.is_in_group("bata"):
 			collider.queue_free()
-			get_parent().call_deferred("bata_ancur")
+			get_parent().bata_ancur()
 			
 		dir = dir.bounce(collision.get_normal())
 		

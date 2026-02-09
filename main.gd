@@ -8,6 +8,9 @@ extends Node2D
 var bata_scene = preload("res://bata.tscn")
 var score: int = 0
 var lives: int = 3
+const BATA_ROWS = 8
+const BATA_COLUMNS = 10
+
 var colors := [
 	Color.BLANCHED_ALMOND, Color.AQUAMARINE,
 	Color.FUCHSIA, Color.LIGHT_PINK,
@@ -21,8 +24,8 @@ func _ready() -> void:
 	update_ui()
 
 func hujan_bata():
-	for r in range(8):
-		for c in range(10):
+	for r in range(BATA_ROWS):
+		for c in range(BATA_COLUMNS):
 			var bata := bata_scene.instantiate()
 			var x := 45 + c * (40 + 40)
 			var y := 50 + r * (12 + 6)
@@ -35,7 +38,7 @@ func bata_ancur() -> void:
 	ball.cepetin(0.02)
 	update_ui()
 	
-	if get_tree().get_nodes_in_group("bata").size() == 0:
+	if score == BATA_COLUMNS * BATA_ROWS:
 		label_mati.text = "Hore!!!"
 		label_mati.show()
 		ball.set_physics_process(false)

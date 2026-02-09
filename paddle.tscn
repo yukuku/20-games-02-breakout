@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dkli1qks4jcc8"]
+
+[ext_resource type="Script" uid="uid://bfmguqe7v1lvt" path="res://paddle.gd" id="1_0sbc1"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ut3sq"]
+radius = 16.0
+height = 100.0
+
+[node name="Paddle" type="CharacterBody2D" unique_id=1342113467 groups=["paddle"]]
+script = ExtResource("1_0sbc1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1526672033]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_ut3sq")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=192645140]
+offset_left = -48.0
+offset_top = -16.0
+offset_right = 48.0
+offset_bottom = 16.0

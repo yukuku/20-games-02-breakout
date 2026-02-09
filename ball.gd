@@ -1,0 +1,44 @@
+extends CharacterBody2D
+
+signal hilang
+
+@export var speed: float = 300.0
+var mul: float = 1.0
+var dir := Vector2(1, -1).normalized()
+
+func _ready() -> void:
+	reset()
+	
+func reset() -> void:
+	position = Vector2(400, 500)
+	dir = Vector2(randf_range(-0.4, 0.4), -1).normalized()
+	mul = 1.0
+
+func _physics_process(delta: float) -> void:
+	velocity = dir * speed * mul
+	var collision := move_and_collide(velocity * delta)
+	
+	if collision:
+		var collider := collision.get_collider()
+		
+		if collider.is_in_group("bata"):
+			collider.queue_free()
+			get_parent().call_deferred("bata_ancur")
+			
+		dir = dir.bounce(collision.get_normal())
+		
+		if collider.is_in_group("paddle"):
+			dir.x += randf_range(-0.07, 0.07)
+			dir = dir.normalized()
+			if abs(dir.y) < 0.1:
+				dir.y -= 0.1
+				dir = dir.normalized()
+				
+			
+	if position.y > 620:
+		hilang.emit()
+		reset()
+
+func cepetin(a: float) -> void:
+	mul += a
+	

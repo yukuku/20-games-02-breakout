@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b5isdq1p2qhvw"]
+
+[ext_resource type="Script" uid="uid://b1kncxrshmk7q" path="res://ball.gd" id="1_x8fbi"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cbx31"]
+
+[node name="Ball" type="CharacterBody2D" unique_id=2044540716]
+script = ExtResource("1_x8fbi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1632612916]
+shape = SubResource("CircleShape2D_cbx31")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=456034585]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.4745098, 1, 1, 1)

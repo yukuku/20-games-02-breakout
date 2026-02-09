@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cxyalr0mu2gga"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e4nvb"]
+size = Vector2(40, 12)
+
+[node name="Bata" type="StaticBody2D" unique_id=1103792343 groups=["bata"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=12288584]
+shape = SubResource("RectangleShape2D_e4nvb")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1284416947]
+offset_left = -20.0
+offset_top = -6.0
+offset_right = 20.0
+offset_bottom = 6.0

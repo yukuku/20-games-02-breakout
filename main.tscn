@@ -74,6 +74,13 @@ layout_mode = 2
 layout_mode = 2
 text = "Lives"
 
+[node name="HSeparator2" type="HSeparator" parent="UI/HBoxContainer" unique_id=789880618]
+layout_mode = 2
+
+[node name="LabelAI" type="Label" parent="UI/HBoxContainer" unique_id=364519143]
+layout_mode = 2
+text = "[Space] Licik: OFF"
+
 [node name="LabelMati" type="Label" parent="UI" unique_id=2074037366]
 visible = false
 offset_left = 340.0
@@ -83,3 +90,4 @@ offset_bottom = 303.0
 text = "Game Over deh"
 
 [connection signal="hilang" from="Ball" to="." method="_on_ball_hilang"]
+[connection signal="ai_toggled" from="Paddle" to="." method="_on_paddle_ai_toggled"]

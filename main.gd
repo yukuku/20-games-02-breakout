@@ -1,8 +1,10 @@
 extends Node2D
 
 @onready var ball: CharacterBody2D = $Ball
+@onready var paddle: CharacterBody2D = $Paddle
 @onready var label_score: Label = $UI/HBoxContainer/LabelScore
 @onready var label_lives: Label = $UI/HBoxContainer/LabelLives
+@onready var label_ai: Label = $UI/HBoxContainer/LabelAI
 @onready var label_mati: Label = $UI/LabelMati
 
 var bata_scene = preload("res://bata.tscn")
@@ -36,6 +38,7 @@ func hujan_bata():
 func bata_ancur() -> void:
 	score += 1
 	ball.cepetin(0.02)
+	paddle.on_brick_destroyed()
 	update_ui()
 	
 	if score == BATA_COLUMNS * BATA_ROWS:
@@ -54,4 +57,11 @@ func _on_ball_hilang() -> void:
 func update_ui() -> void:
 	label_score.text = "Score: %d" % score
 	label_lives.text = "Lives: %d" % lives
-		
+
+func _on_paddle_ai_toggled(enabled: bool) -> void:
+	if enabled:
+		label_ai.text = "[Space] Licik: ON"
+		label_ai.modulate = Color.CYAN
+	else:
+		label_ai.text = "[Space] Licik: OFF"
+		label_ai.modulate = Color.WHITE

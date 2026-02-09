@@ -35,6 +35,9 @@ func _physics_process(delta: float) -> void:
 			var paddle_goyang = collider.velocity.normalized()
 			dir.x += paddle_goyang.x * 0.6
 			dir = dir.normalized()
+
+			# notify paddle for AI tracking
+			collider.on_ball_hit_paddle()
 			
 		if abs(dir.y) < 0.1: # jgn terlalu horizontal
 			if dir.y < 0.0:
